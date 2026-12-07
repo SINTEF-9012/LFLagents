@@ -16,7 +16,7 @@ from typing import Any, Dict, Optional, Tuple, List
 from langchain.chains import LLMChain
 from langchain.prompts import (ChatPromptTemplate, HumanMessagePromptTemplate,
                                SystemMessagePromptTemplate)
-from utils.llm_config import get_llm_instance
+from utils.llm_config import get_llm_instance, get_temperature, strip_reasoning
 from utils.neo4j_connection import embedding_model
 
 from agents.monitoring_agent import MonitoringAgent
@@ -24,8 +24,9 @@ from agents.retriever_agent import RetrieverAgent
 from agents.analytics_agent import AnalyticsAgent
 
 # Load environment variables
-CHAT_MODEL = os.getenv('CHAT_MODEL')
-TEMPERATURE = os.getenv('TEMPERATURE')
+# CHAT_MODEL is read at LLM-construction time (os.getenv) so callers that
+# switch models via the environment after import are respected.
+TEMPERATURE = get_temperature()
 
 class IntegratedManufacturingAgent:
     """
@@ -44,7 +45,7 @@ class IntegratedManufacturingAgent:
         self.monitoring_agent = MonitoringAgent()
         self.retriever_agent = RetrieverAgent()
         self.analytics_agent = AnalyticsAgent()
-        self.llm = get_llm_instance(model_name=CHAT_MODEL, temperature=TEMPERATURE)
+        self.llm = get_llm_instance(model_name=os.getenv('CHAT_MODEL'), temperature=TEMPERATURE)
         self.embeddings = embedding_model
         self.last_parsed_time_range = None  # Store the last parsed time range
         
@@ -478,7 +479,9 @@ class IntegratedManufacturingAgent:
 
             response = self.llm.predict(classification_prompt)
 
-            # Parse the JSON response
+            # Parse the JSON response (reasoning models may leak reasoning
+            # blocks into the content — strip them first)
+            response, _ = strip_reasoning(response)
             json_match = re.search(r'\{.*\}', response, re.DOTALL)
             if json_match:
                 classification = json.loads(json_match.group())
@@ -579,7 +582,8 @@ class IntegratedManufacturingAgent:
         # Generate response using the conversation chain
         response = self.conversation_chain.run(input=formatted_input)
 
-        return response
+        # Reasoning models may leak reasoning-tag blocks into the content
+        return strip_reasoning(response)[0]
 
     def get_available_sources(self) -> List[str]:
         """

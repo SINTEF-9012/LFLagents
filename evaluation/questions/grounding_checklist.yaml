@@ -1,0 +1,40 @@
+---
+# Grounding checklist for reference charts (spec §8.4)
+# For each reference chart, list three facts that can only be read from the image.
+# These are used for image-grounding checks in the smoke test (P5).
+
+- chart_ref: environmental_20221210_0800_1200
+  facts:
+    - "Number of plotted series: 1"
+    - "Y-axis label: 'Temperature (°C)'"
+    - "Time window: 2022-12-10 08:00 to 12:00"
+
+- chart_ref: factory_20221202_1400_1430
+  facts:
+    - "Number of plotted series: 3"
+    - "Component mapping: VGR (blue), HBW (orange), SLD (green)"
+    - "Peak value occurs for VGR"
+
+- chart_ref: factory_20221202_1400_1500
+  facts:
+    - "Number of plotted series: 3"
+    - "Component mapping: VGR (blue), HBW (orange), SLD (green)"
+    - "Time window extends to 15:00"
+
+- chart_ref: hbw_20221205_1000_1100
+  facts:
+    - "Number of plotted series: 2"
+    - "Y-axis label: 'Active minutes'"
+    - "HBW component is the tallest bar"
+
+- chart_ref: sld_20221202_1400_1500
+  facts:
+    - "Number of plotted series: 4"
+    - "Y-axis label: 'Active minutes'"
+    - "SLD component has the tallest bar"
+
+- chart_ref: vgr_20221202_1400_1430
+  facts:
+    - "Number of plotted series: 3"
+    - "Component mapping: VGR (blue), HBW (orange), SLD (green)"
+    - "VGR series reaches the highest peak"

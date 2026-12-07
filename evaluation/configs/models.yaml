@@ -1,0 +1,9 @@
+endpoint: https://llm.hpc.ntnu.no/v1
+api_key_env: IDUN_API_KEY
+defaults: {temperature: 0, max_tokens: 16384, timeout_s: 300}
+models:
+  - {id: D1-kimi,     model: moonshotai/Kimi-K2.6,                       params_b: 1000, reasoning_default: "on",     status: production}
+  - {id: D2-qwen,     model: Qwen/Qwen3.8-27B-FP8,                       params_b: 27,   reasoning_default: "medium", status: production, quant: FP8}
+  - {id: D3-mistral,  model: mistralai/Mistral-Medium-3.5-128B,           params_b: 128,  reasoning_default: "on",     status: production}
+  - {id: D4-deepseek, model: deepseek-ai/DeepSeek-V4.1-Flash-1017,       params_b: 305,  reasoning_default: "max",    status: demo}
+  - {id: D5-glm,      model: zai-org/GLM-5.3-Flash,                       params_b: 321,  reasoning_default: "max",    status: demo}
