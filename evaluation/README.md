@@ -161,3 +161,10 @@ python -m lfl_eval.run_experiment --config configs/experiment_rq3.yaml --resume
 The host must provide the demonstrator time-series data (`factory_data/`) and
 the documentation corpus (`manual/`); the Neo4j store can be rebuilt with the
 scripts above. No API key is stored in this repository.
+
+## What is not included
+
+- Run outputs, execution traces and derived tables (this release is configuration-only).
+- The demonstrator time-series data (`factory_data/`), documentation corpus (`manual/`) and the Neo4j store; these must be provided or rebuilt locally.
+- Model checkpoint hashes, serving-engine versions and accelerator allocations; the endpoint catalogue is queried at session start when the harness runs.
+- API keys or credentials of any kind.
