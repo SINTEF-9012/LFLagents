@@ -36,7 +36,7 @@ else:
     from langchain_openai import OpenAIEmbeddings
     embedding_model = OpenAIEmbeddings(
         model=os.getenv("EMBEDDING_MODEL", "Qwen/Qwen3-Embedding-8B").strip('"'),
-        openai_api_base=os.getenv("LLM_BASE_URL"),
+        openai_api_base=os.getenv("LLM_BASE_URL", "https://llm.hpc.ntnu.no/v1").strip('"'),
         openai_api_key=os.getenv("IDUN_API_KEY"),
         check_embedding_ctx_length=False,  # non-OpenAI model: skip tiktoken batching
         chunk_size=16,  # small batches: one /v1/embeddings request per 16 chunks

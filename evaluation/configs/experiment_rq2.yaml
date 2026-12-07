@@ -1,0 +1,30 @@
+# RQ1+RQ2 combined session (spec §13 recommendation): multi-agent vs
+# single-agent baseline, A/B interleaved per (question, repetition) slot.
+#
+# The multi runs are tagged [RQ1, RQ2] so RQ1 metrics (latency / stage
+# success / tokens of the multi-agent system) derive from this same
+# session; the single runs are tagged [RQ2] (baseline comparison only).
+#
+# Primary model: D3-mistral (see experiment_rq1.yaml for the choice rule).
+
+experiment_id: rq1_rq2_primary
+description: >
+  Combined RQ1+RQ2 session: every (question, repetition) slot runs both
+  architectures back-to-back (order shuffled per slot, seeded), giving
+  paired samples on the same service conditions.
+
+models: [D3-mistral]
+architectures: [multi_agent, single_agent]
+scenarios: [S1, S2, S3, S5, S6]   # 25 non-text questions
+repetitions: 4                    # 25 x 4 x 2 = 200 runs
+order: interleaved                # A/B per slot
+seed: 20260227
+timeout_s: 300
+warmup: true                      # 1 discarded warm-up per architecture
+rq: [RQ1, RQ2]
+rq_tags:
+  multi_agent: [RQ1, RQ2]
+  single_agent: [RQ2]
+
+# Canonical analysis dataset (metadata, not used by the runner).
+analysis_dataset: results/raw/rq1_rq2/runs.jsonl

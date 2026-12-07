@@ -1,0 +1,29 @@
+# RQ3 experiment config (spec §13): model comparison across all five
+# smoke-passing IDUN deployments on the multi-agent system.
+#
+# 5 tiers x 5 questions x 5 repetitions x 5 configs = 625 runs.
+# Tiers: T1 (S1), T2 (S2), T3 (S3), T3-text (S3-text, image suppressed
+# via LFL_DISABLE_IMAGE=1, spec §8.1), T4 (S5).
+# Round-robin by config within each (question, repetition) slot so all
+# models see the same time window; DEMO deployments (D4-deepseek,
+# D5-glm) run first within every slot (spec §13 ordering).
+
+experiment_id: rq3_model_comparison
+description: >
+  RQ3: architecture held fixed (multi-agent); the model under test varies
+  across D1-kimi, D2-qwen, D3-mistral, D4-deepseek, D5-glm.
+
+models: [D1-kimi, D2-qwen, D3-mistral, D4-deepseek, D5-glm]
+architectures: [multi_agent]
+tiers: [T1, T2, T3, T3-text, T4]        # 25 questions over 5 tiers
+repetitions: 5                           # 25 x 5 x 5 = 625 runs
+order: round_robin
+seed: 20260227
+timeout_s: 300
+warmup: true                            # 1 discarded warm-up per config
+rq: [RQ3]
+rq_tags:
+  multi_agent: [RQ3]
+
+# Canonical analysis dataset (metadata, not used by the runner).
+analysis_dataset: results/raw/rq3/runs.jsonl

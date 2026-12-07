@@ -53,15 +53,14 @@ FACTORY_COMPONENT_CONFIG = {
     'ENVIRONMENTAL': {  # Environmental sensors
         'files': ['factory_air_pressure.csv',
                   'factory_index_air_quality.csv',
-                  'factory_gas_resistance.csv', 
+                  'factory_gas_resistance.csv',
                   'factory_humidity_raw.csv',
                   'factory_temperature_raw.csv'],
         'description': 'Environmental Sensors'
     },
-    'CAMERA': {  # Camera positioning
-        'files': ['camera_relative_position_pan.csv', 'camera_relative_position_tilt.csv'],
-        'description': 'Camera Positioning System'
-    },
+    # CAMERA removed: its CSVs (camera_relative_position_pan/tilt) were never
+    # recorded, so the component could not load data. Camera analytics is out
+    # of scope for the evaluation (camera DT state still works via SINDIT).
 }
 
 def load_and_filter_data(file_path, time_range):

@@ -1,0 +1,432 @@
+# LFL evaluation question bank (spec §8)
+#
+# 5 questions per scenario (S1, S2, S3, S5, S6); T3-text reuses the S3
+# questions with the -text suffix. source_filter is uc1 for all questions
+# (the uc2 collection is out of scope). All time ranges are absolute
+# December-2022 windows covered by factory_data/*.csv.
+
+# ---------------------------------------------------------------- S1: T1
+- id: S1-Q01
+  scenario: S1
+  tier: T1
+  complexity: simple
+  source_filter: uc1
+  question: "What is the vacuum gripper robot and how does it work?"
+  expected_agents: [RetrieverAgent]
+  expected_stages: [route, doc_vector, doc_cypher, synthesise]
+  expected_assets: []
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S1-1 (ra_test_case.py)"
+
+- id: S1-Q02
+  scenario: S1
+  tier: T1
+  complexity: simple
+  source_filter: uc1
+  question: "What are the specifications of the sorting line with color detection?"
+  expected_agents: [RetrieverAgent]
+  expected_stages: [route, doc_vector, doc_cypher, synthesise]
+  expected_assets: []
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S1-2 (ra_test_case.py)"
+
+- id: S1-Q03
+  scenario: S1
+  tier: T1
+  complexity: simple
+  source_filter: uc1
+  question: "Explain the storage process workflow in the training factory."
+  expected_agents: [RetrieverAgent]
+  expected_stages: [route, doc_vector, doc_cypher, synthesise]
+  expected_assets: []
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S1-3 (ra_test_case.py)"
+
+- id: S1-Q04
+  scenario: S1
+  tier: T1
+  complexity: simple
+  source_filter: uc1
+  question: "What MQTT broker settings are needed for factory communication?"
+  expected_agents: [RetrieverAgent]
+  expected_stages: [route, doc_vector, doc_cypher, synthesise]
+  expected_assets: []
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S1-4 (ra_test_case.py)"
+
+- id: S1-Q05
+  scenario: S1
+  tier: T1
+  complexity: simple
+  source_filter: uc1
+  question: "How does the multi-processing oven operate?"
+  expected_agents: [RetrieverAgent]
+  expected_stages: [route, doc_vector, doc_cypher, synthesise]
+  expected_assets: []
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S1-5 (ra_test_case.py)"
+
+# ---------------------------------------------------------------- S2: T2
+- id: S2-Q01
+  scenario: S2
+  tier: T2
+  complexity: simple
+  source_filter: uc1
+  question: "What is the current temperature in the factory?"
+  expected_agents: [MonitoringAgent]
+  expected_stages: [route, dt_access, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#factory-sensor"]
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S2-1 (ma_test_case.py)"
+
+- id: S2-Q02
+  scenario: S2
+  tier: T2
+  complexity: simple
+  source_filter: uc1
+  question: "Check the operational status of the VGR robot."
+  expected_agents: [MonitoringAgent]
+  expected_stages: [route, dt_access, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#vgr"]
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S2-2 (ma_test_case.py)"
+
+- id: S2-Q03
+  scenario: S2
+  tier: T2
+  complexity: simple
+  source_filter: uc1
+  question: "Monitor the high bay warehouse current position and status."
+  expected_agents: [MonitoringAgent]
+  expected_stages: [route, dt_access, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#hbw"]
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "SPEC 8.3 S2-3 (ma_test_case.py)"
+
+- id: S2-Q04
+  scenario: S2
+  tier: T2
+  complexity: simple
+  source_filter: uc1
+  question: "What is the current status of the sensors for incoming and outgoing pieces?"
+  expected_agents: [MonitoringAgent]
+  expected_stages: [route, dt_access, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#dsi", "http://sindit.sintef.no/2.0#dso"]
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "REPLACED - see questions/CHANGELOG.md (camera has no simulator data)"
+
+- id: S2-Q05
+  scenario: S2
+  tier: T2
+  complexity: simple
+  source_filter: uc1
+  question: "Is the multi-processing station (MPO) currently operational?"
+  expected_agents: [MonitoringAgent]
+  expected_stages: [route, dt_access, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#mpo"]
+  expected_components: []
+  time_range: null
+  chart_ref: null
+  seed_from: "REPLACED - see questions/CHANGELOG.md (production order has no simulator data)"
+
+# ---------------------------------------------------------------- S3: T3
+- id: S3-Q01
+  scenario: S3
+  tier: T3
+  complexity: complex
+  source_filter: uc1
+  question: "Load and analyse the overall factory activity on 2022-12-02 from 14:00 to 14:30 and summarise what happened."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: []
+  expected_components: [FACTORY]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T14:30:00"]
+  chart_ref: factory_20221202_1400_1430
+  seed_from: "SPEC 8.3 S3-1 (aa_test_case.py)"
+
+- id: S3-Q02
+  scenario: S3
+  tier: T3
+  complexity: complex
+  source_filter: uc1
+  question: "Analyse VGR robot positioning and movement patterns on 2022-12-02 between 14:00 and 14:30."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: []
+  expected_components: [VGR]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T14:30:00"]
+  chart_ref: vgr_20221202_1400_1430
+  seed_from: "SPEC 8.3 S3-2 (aa_test_case.py)"
+
+- id: S3-Q03
+  scenario: S3
+  tier: T3
+  complexity: complex
+  source_filter: uc1
+  question: "Analyse HBW warehouse activity on 2022-12-05 from 10:00 to 11:00."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: []
+  expected_components: [HBW]
+  time_range: ["2022-12-05T10:00:00", "2022-12-05T11:00:00"]
+  chart_ref: hbw_20221205_1000_1100
+  seed_from: "SPEC 8.3 S3-3 (aa_test_case.py)"
+
+- id: S3-Q04
+  scenario: S3
+  tier: T3
+  complexity: complex
+  source_filter: uc1
+  question: "Detect and analyse manufacturing process cycles on 2022-12-02 between 14:00 and 15:00."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: []
+  expected_components: [FACTORY]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T15:00:00"]
+  chart_ref: factory_20221202_1400_1500
+  seed_from: "SPEC 8.3 S3-4 (aa_test_case.py)"
+
+- id: S3-Q05
+  scenario: S3
+  tier: T3
+  complexity: complex
+  source_filter: uc1
+  question: "Analyse factory temperature variations on 2022-12-10 from 08:00 to 12:00."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: []
+  expected_components: [ENVIRONMENTAL]
+  time_range: ["2022-12-10T08:00:00", "2022-12-10T12:00:00"]
+  chart_ref: environmental_20221210_0800_1200
+  seed_from: "SPEC 8.3 S3-5 (aa_test_case.py)"
+
+# ------------------------------------------------- T3-text control (S3 -text)
+- id: S3-Q01-text
+  scenario: S3
+  tier: T3-text
+  complexity: complex
+  source_filter: uc1
+  question: "Load and analyse the overall factory activity on 2022-12-02 from 14:00 to 14:30 and summarise what happened."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, synthesise]
+  expected_assets: []
+  expected_components: [FACTORY]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T14:30:00"]
+  chart_ref: null
+  seed_from: "S3-Q01 (T3-text control; image suppressed via LFL_DISABLE_IMAGE=1)"
+
+- id: S3-Q02-text
+  scenario: S3
+  tier: T3-text
+  complexity: complex
+  source_filter: uc1
+  question: "Analyse VGR robot positioning and movement patterns on 2022-12-02 between 14:00 and 14:30."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, synthesise]
+  expected_assets: []
+  expected_components: [VGR]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T14:30:00"]
+  chart_ref: null
+  seed_from: "S3-Q02 (T3-text control)"
+
+- id: S3-Q03-text
+  scenario: S3
+  tier: T3-text
+  complexity: complex
+  source_filter: uc1
+  question: "Analyse HBW warehouse activity on 2022-12-05 from 10:00 to 11:00."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, synthesise]
+  expected_assets: []
+  expected_components: [HBW]
+  time_range: ["2022-12-05T10:00:00", "2022-12-05T11:00:00"]
+  chart_ref: null
+  seed_from: "S3-Q03 (T3-text control)"
+
+- id: S3-Q04-text
+  scenario: S3
+  tier: T3-text
+  complexity: complex
+  source_filter: uc1
+  question: "Detect and analyse manufacturing process cycles on 2022-12-02 between 14:00 and 15:00."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, synthesise]
+  expected_assets: []
+  expected_components: [FACTORY]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T15:00:00"]
+  chart_ref: null
+  seed_from: "S3-Q04 (T3-text control)"
+
+- id: S3-Q05-text
+  scenario: S3
+  tier: T3-text
+  complexity: complex
+  source_filter: uc1
+  question: "Analyse factory temperature variations on 2022-12-10 from 08:00 to 12:00."
+  expected_agents: [AnalyticsAgent]
+  expected_stages: [route, time_parse, ts_load, ts_analyse, synthesise]
+  expected_assets: []
+  expected_components: [ENVIRONMENTAL]
+  time_range: ["2022-12-10T08:00:00", "2022-12-10T12:00:00"]
+  chart_ref: null
+  seed_from: "S3-Q05 (T3-text control)"
+
+# ---------------------------------------------------------------- S5: T4
+- id: S5-Q01
+  scenario: S5
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "The VGR seems to have positioning problems: check its current status, analyse its positions on 2022-12-02 from 14:00 to 14:30, and tell me what the manual says about diagnosing positioning errors."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#vgr"]
+  expected_components: [VGR]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T14:30:00"]
+  chart_ref: vgr_20221202_1400_1430
+  seed_from: "SPEC 8.3 S5-1 (ma system_diagnostics + ra troubleshooting)"
+
+- id: S5-Q02
+  scenario: S5
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Check the HBW now, analyse its activity on 2022-12-05 from 10:00 to 11:00, and relate it to the manual's description of HBW mechanics."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#hbw"]
+  expected_components: [HBW]
+  time_range: ["2022-12-05T10:00:00", "2022-12-05T11:00:00"]
+  chart_ref: hbw_20221205_1000_1100
+  seed_from: "SPEC 8.3 S5-2"
+
+- id: S5-Q03
+  scenario: S5
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Is the sorting line operational right now? Analyse SLD activity on 2022-12-02 from 14:00 to 15:00 and explain what the documentation says about colour-detection failures."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#sld"]
+  expected_components: [SLD]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T15:00:00"]
+  chart_ref: sld_20221202_1400_1500
+  seed_from: "SPEC 8.3 S5-3"
+
+- id: S5-Q04
+  scenario: S5
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Check the current environmental readings, analyse factory temperature on 2022-12-10 from 08:00 to 12:00, and compare them with the documented operating conditions."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#factory-sensor"]
+  expected_components: [ENVIRONMENTAL]
+  time_range: ["2022-12-10T08:00:00", "2022-12-10T12:00:00"]
+  chart_ref: environmental_20221210_0800_1200
+  seed_from: "SPEC 8.3 S5-4"
+
+- id: S5-Q05
+  scenario: S5
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Perform a system health check of the VGR and the environmental sensors: combine their current DT state, the last production cycles on 2022-12-02 from 14:00 to 15:00, and the documented maintenance procedure."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise]
+  expected_assets: ["http://sindit.sintef.no/2.0#vgr", "http://sindit.sintef.no/2.0#factory-sensor"]
+  expected_components: [FACTORY]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T15:00:00"]
+  chart_ref: factory_20221202_1400_1500
+  seed_from: "SPEC 8.3 S5-5 (reworded to name DT assets with simulated data)"
+
+# ---------------------------------------------------------------- S6: T4
+- id: S6-Q01
+  scenario: S6
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "The VGR seems to have positioning problems: check its current status, analyse its positions on 2022-12-02 from 14:00 to 14:30, tell me what the manual says about diagnosing positioning errors, and recommend what the operator should do next."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise, recommend]
+  expected_assets: ["http://sindit.sintef.no/2.0#vgr"]
+  expected_components: [VGR]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T14:30:00"]
+  chart_ref: vgr_20221202_1400_1430
+  seed_from: "SPEC 8.3 S6 (S5-Q01 + operator recommendation)"
+
+- id: S6-Q02
+  scenario: S6
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Check the HBW now, analyse its activity on 2022-12-05 from 10:00 to 11:00, relate it to the manual's description of HBW mechanics, and recommend what the operator should do next."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise, recommend]
+  expected_assets: ["http://sindit.sintef.no/2.0#hbw"]
+  expected_components: [HBW]
+  time_range: ["2022-12-05T10:00:00", "2022-12-05T11:00:00"]
+  chart_ref: hbw_20221205_1000_1100
+  seed_from: "SPEC 8.3 S6 (S5-Q02 + operator recommendation)"
+
+- id: S6-Q03
+  scenario: S6
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Is the sorting line operational right now? Analyse SLD activity on 2022-12-02 from 14:00 to 15:00, explain what the documentation says about colour-detection failures, and recommend what the operator should do next."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise, recommend]
+  expected_assets: ["http://sindit.sintef.no/2.0#sld"]
+  expected_components: [SLD]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T15:00:00"]
+  chart_ref: sld_20221202_1400_1500
+  seed_from: "SPEC 8.3 S6 (S5-Q03 + operator recommendation)"
+
+- id: S6-Q04
+  scenario: S6
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Check the current environmental readings, analyse factory temperature on 2022-12-10 from 08:00 to 12:00, compare them with the documented operating conditions, and recommend what the operator should do next."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise, recommend]
+  expected_assets: ["http://sindit.sintef.no/2.0#factory-sensor"]
+  expected_components: [ENVIRONMENTAL]
+  time_range: ["2022-12-10T08:00:00", "2022-12-10T12:00:00"]
+  chart_ref: environmental_20221210_0800_1200
+  seed_from: "SPEC 8.3 S6 (S5-Q04 + operator recommendation)"
+
+- id: S6-Q05
+  scenario: S6
+  tier: T4
+  complexity: complex
+  source_filter: uc1
+  question: "Perform a system health check of the VGR and the environmental sensors: combine their current DT state, the last production cycles on 2022-12-02 from 14:00 to 15:00, and the documented maintenance procedure, and recommend what the operator should do next."
+  expected_agents: [RetrieverAgent, MonitoringAgent, AnalyticsAgent]
+  expected_stages: [route, doc_vector, doc_cypher, dt_access, time_parse, ts_load, ts_analyse, chart_render, vision_analysis, synthesise, recommend]
+  expected_assets: ["http://sindit.sintef.no/2.0#vgr", "http://sindit.sintef.no/2.0#factory-sensor"]
+  expected_components: [FACTORY]
+  time_range: ["2022-12-02T14:00:00", "2022-12-02T15:00:00"]
+  chart_ref: factory_20221202_1400_1500
+  seed_from: "SPEC 8.3 S6 (S5-Q05 + operator recommendation)"

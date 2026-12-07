@@ -993,7 +993,7 @@ class AnalyticsAgent:
                 query_type == "process_analysis"
                 and primary_data is not None
                 and not primary_data.empty
-                # T3-text control: suppress the chart entirely
+                # T3-text control (spec §8.1): suppress the chart entirely
                 and os.getenv("LFL_DISABLE_IMAGE", "") != "1"
             ):
                 chart_path = self._save_chart_for_llm(
@@ -1129,7 +1129,7 @@ class AnalyticsAgent:
     ) -> Optional[str]:
         """Save chart to file for LLM analysis.
 
-        When LFL_CHART_CACHE_DIR is set, pre-rendered PNGs are
+        When LFL_CHART_CACHE_DIR is set (spec §6 C5), pre-rendered PNGs are
         reused, keyed by (component, time range), so every model receives
         byte-identical images and charts are not regenerated on every run.
         """
@@ -1168,11 +1168,11 @@ class AnalyticsAgent:
         """Generate LLM analysis for process queries.
 
         Returns (analysis_text, image_info) where image_info exposes the
-        vision-call outcome: image_sent, image_path and, when no
+        vision-call outcome (spec §6 C6): image_sent, image_path and, when no
         image was sent, the fallback reason. The user-visible text is
         unchanged.
         """
-        # T3-text control: with LFL_DISABLE_IMAGE=1 the image is
+        # T3-text control (spec §8.1): with LFL_DISABLE_IMAGE=1 the image is
         # never sent; the analysis uses the data summary only.
         image_disabled = os.getenv("LFL_DISABLE_IMAGE", "") == "1"
         if chart_path and os.path.exists(chart_path) and not image_disabled:

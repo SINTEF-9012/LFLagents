@@ -1,0 +1,26 @@
+# RQ1 experiment config (spec §13): multi-agent end-to-end performance
+# under the primary model.
+#
+# Primary model choice (spec §13 rules, from results/derived/smoke/):
+# all five IDUN deployments pass the inclusion rules with zero 429s;
+# among the production deployments D3-mistral has the lowest P1 chat
+# latency (0.073 s vs D2-qwen 0.165 s), so D3-mistral is primary.
+
+experiment_id: rq1_multi_agent
+description: >
+  RQ1: end-to-end latency / stage success / token use of the multi-agent
+  LFL system on the primary production model (D3-mistral). Standalone
+  config; the combined RQ1+RQ2 session (experiment_rq2.yaml) supersedes
+  it and tags its multi runs with both RQs.
+
+models: [D3-mistral]
+architectures: [multi_agent]
+scenarios: [S1, S2, S3, S5, S6]   # 25 non-text questions
+repetitions: 4                    # 25 x 4 = 100 runs
+order: random                     # seeded shuffle within each repetition
+seed: 20260227
+timeout_s: 300
+warmup: true
+rq: [RQ1]
+rq_tags:
+  multi_agent: [RQ1]
