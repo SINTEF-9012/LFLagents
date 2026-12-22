@@ -1,0 +1,188 @@
+{
+  "experiment_id": "rq3",
+  "n_runs": 625,
+  "note": "Canonical merged analysis dataset. Raw records are never modified; per-run details are in SPEC \u00a710.",
+  "config_sha256": "f40eb29e15350d975d6c3b4a7773d81d9da56a6d38215317be48064d87ba8cb0",
+  "question_bank_sha256": "81ec051baf353985c9030d30546f3b20f5c1e6adf18f644ab2c4607534edd845",
+  "chart_manifest_sha256": "740e176a299949d041f6fe0954206a6baf192e63f52a7f03b25e152773523f6a",
+  "models_config": {
+    "endpoint": "https://llm.hpc.ntnu.no/v1",
+    "api_key_env": "IDUN_API_KEY",
+    "defaults": {
+      "temperature": 0,
+      "max_tokens": 16384,
+      "timeout_s": 300
+    },
+    "models": [
+      {
+        "id": "D1-kimi",
+        "model": "moonshotai/Kimi-K2.6",
+        "params_b": 1000,
+        "reasoning_default": "on",
+        "status": "production"
+      },
+      {
+        "id": "D2-qwen",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "params_b": 27,
+        "reasoning_default": "medium",
+        "status": "production",
+        "quant": "FP8"
+      },
+      {
+        "id": "D3-mistral",
+        "model": "mistralai/Mistral-Medium-3.5-128B",
+        "params_b": 128,
+        "reasoning_default": "on",
+        "status": "production"
+      },
+      {
+        "id": "D4-deepseek",
+        "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "params_b": 305,
+        "reasoning_default": "high",
+        "status": "demo"
+      },
+      {
+        "id": "D5-glm",
+        "model": "zai-org/GLM-5.3-Flash",
+        "params_b": 321,
+        "reasoning_default": "high",
+        "status": "demo"
+      }
+    ]
+  },
+  "models_snapshot": {
+    "url": "https://llm.hpc.ntnu.no/v1/models",
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "Cloudflare/clef-flash",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "mode": "evaluation",
+          "max_input_tokens": 65536
+        },
+        {
+          "id": "zai-org/GLM-OCR",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 131072,
+          "max_output_tokens": 131072
+        },
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 699050,
+          "max_output_tokens": 349525
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 699050,
+          "max_output_tokens": 349525
+        },
+        {
+          "id": "Qwen/Qwen3.8-27B-FP8",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 174762,
+          "max_output_tokens": 87381
+        },
+        {
+          "id": "Inferact/GLM-5.3-NVFP4",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 400000,
+          "max_output_tokens": 200000
+        },
+        {
+          "id": "mistralai/Mistral-Medium-3.5-128B",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 174762,
+          "max_output_tokens": 87381
+        },
+        {
+          "id": "moonshotai/Kimi-K2.6",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 174762,
+          "max_output_tokens": 87381
+        },
+        {
+          "id": "moonshotai/Kimi-K2.6-instant",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 174762,
+          "max_output_tokens": 87381
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 87380,
+          "max_output_tokens": 43690
+        },
+        {
+          "id": "Qwen/Qwen3-Embedding-8B",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "mode": "embedding",
+          "max_input_tokens": 20480,
+          "max_output_tokens": 20480
+        },
+        {
+          "id": "intfloat/multilingual-e5-large-instruct",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "mode": "embedding",
+          "max_input_tokens": 2000,
+          "max_output_tokens": 2000
+        },
+        {
+          "id": "NorwAI/NorwAI-Magistral-24B-reasoning",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 27306,
+          "max_output_tokens": 13653
+        },
+        {
+          "id": "NbAiLab/borealis-27b",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 87380,
+          "max_output_tokens": 43690
+        },
+        {
+          "id": "norallm/normistral-11b-thinking",
+          "object": "model",
+          "created": 1677610602,
+          "owned_by": "openai",
+          "max_input_tokens": 65536,
+          "max_output_tokens": 32768
+        }
+      ],
+      "object": "list"
+    }
+  },
+  "python": "3.12.6",
+  "config_file": "configs/experiment_rq3.yaml"
+}
