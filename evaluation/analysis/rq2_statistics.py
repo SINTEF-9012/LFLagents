@@ -10,12 +10,14 @@ replication package:
   - resources and tool paths: restricted to the evaluated workflow - LLM
     calls with purposes cypher_gen/cypher_answer are excluded; tool calls
     named cypher_qa/query_knowledge_graph are excluded; retries are invalid
-    baseline tool calls other than query_knowledge_graph;
+    baseline tool calls other than query_knowledge_graph; tool counts use
+    instrumented underlying-function invocations for both architectures
+    (the baseline_tool wrapper record is not counted separately);
   - Delta: median of question-level differences (numerical rows) or pooled
     rate difference (completion row);
   - CI: percentile bootstrap of the median difference over questions, 5000
-    resamples (seed 42 here; the original analysis did not preserve its seed,
-    so endpoints vary slightly across draws);
+    resamples with a fixed documented seed (42), so the reported endpoints
+    are reproducible;
   - p: two-sided Wilcoxon signed-rank on question-level differences;
     completion p: exact McNemar on paired run slots (descriptive) and exact
     sign test on question-level completion differences (blocked check);
@@ -86,7 +88,8 @@ def tokens_k(record):
 
 def n_tools(record):
     return sum(1 for t in record["tool_calls"]
-               if t["tool"] not in CYP_TOOLS)
+               if t.get("service") != "baseline_tool"
+               and t["tool"] not in CYP_TOOLS)
 
 
 def n_retries(record):
@@ -101,7 +104,8 @@ def latency(record):
 
 def path_sequence(record):
     return tuple(t["tool"] for t in record["tool_calls"]
-                 if t["tool"] not in CYP_TOOLS)
+                 if t.get("service") != "baseline_tool"
+                 and t["tool"] not in CYP_TOOLS)
 
 
 def path_proportion(index, question_id):
@@ -253,7 +257,7 @@ def main():
                   f"question-blocked sign test p={r['sign_test_p']:.3f}")
     print(f"\nwrote {len(rows)} rows -> {OUT_DIR / 'paired_statistics.csv'}")
     print(f"bootstrap: {BOOTSTRAP_RESAMPLES} question-level resamples, "
-          f"seed {BOOTSTRAP_SEED} (endpoints vary across seeds)")
+          f"fixed seed {BOOTSTRAP_SEED}")
 
 
 if __name__ == "__main__":
